@@ -1,0 +1,23 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Vowel Counter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Vowel Counter</h1>
+        
+        <form method="POST">
+            <input type="text" name="text_input" placeholder="Type your sentence here..." value="{{ original_text }}" required>
+            <button type="submit">Count Vowels</button>
+        </form>
+        {% if count is not none %}
+            <div class="result-box">
+                <p>Your text: <strong>"{{ original_text }}"</strong></p>
+                <p>Number of vowels: <span class="badge">{{ count }}</span></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
